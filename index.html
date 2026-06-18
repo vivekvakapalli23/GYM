@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA Fitness | Premium Gym & Fitness Center</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Transform your body and life at AURA Fitness. Modern equipment, certified personal trainers, customized workouts, and premium membership plans. Book a free trial today.">
+  <meta name="keywords" content="gym, fitness center, personal trainer, bodybuilding, strength training, yoga, crossfit, wellness center">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#fef2f2',
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+            },
+            secondary: '#111827',
+            accent: '#F3F4F6',
+            textColor: '#1F2937',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-textColor font-sans antialiased page-transition">
+
+  <!-- Sticky Header Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-5 bg-transparent w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 text-white font-extrabold text-xl sm:text-2xl tracking-wider uppercase">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 bg-primary-600 rounded-lg flex items-center justify-center shadow-lg shadow-primary-600/30 flex-shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white fill-current" viewBox="0 0 24 24">
+              <path d="M7 5h2v14H7zm8 0h2v14h-2zm-6 6h6v2H9zm-5 2h2v-2H4zm14 0h2v-2h-2z"/>
+            </svg>
+          </div>
+          <span class="tracking-tight font-black"><span class="text-primary-600">AURA</span><span class="text-white">FIT</span></span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <div class="hidden lg:flex items-center space-x-8 text-sm font-semibold tracking-wide uppercase">
+          <a href="index.html" class="text-primary-500 hover:text-white transition duration-300">Home</a>
+          <a href="about.html" class="text-gray-300 hover:text-primary-500 transition duration-300">About Us</a>
+          <a href="programs.html" class="text-gray-300 hover:text-primary-500 transition duration-300">Programs</a>
+          <a href="trainers.html" class="text-gray-300 hover:text-primary-500 transition duration-300">Trainers</a>
+          <a href="membership.html" class="text-gray-300 hover:text-primary-500 transition duration-300">Membership Plans</a>
+          <a href="contact.html" class="text-gray-300 hover:text-primary-500 transition duration-300">Contact Us</a>
+        </div>
+
+        <!-- Action Buttons (CTA & Mobile Toggle) -->
+        <div class="flex items-center space-x-3 sm:space-x-4">
+          <!-- CTA Action Button (Visible on all screens) -->
+          <a href="register.html" class="btn-red-gradient text-white text-[10px] sm:text-xs font-bold uppercase tracking-wider px-3.5 py-2 sm:px-6 sm:py-3 rounded-full text-center inline-block">
+            Join Now
+          </a>
+          
+          <!-- Mobile Menu Button -->
+          <div class="lg:hidden">
+            <button id="mobile-menu-btn" class="text-white hover:text-primary-500 focus:outline-none transition duration-300 flex items-center" aria-label="Toggle menu">
+              <svg class="h-6 w-6 fill-none stroke-current" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="lg:hidden bg-gray-950 border-b border-gray-800 absolute top-full left-0 right-0 px-6 space-y-3 font-semibold uppercase text-sm shadow-xl transition-all duration-300 ease-in-out mobile-menu-inactive">
+      <a href="index.html" class="block text-primary-500 hover:text-white transition duration-200">Home</a>
+      <a href="about.html" class="block text-gray-300 hover:text-primary-500 transition duration-200">About Us</a>
+      <a href="programs.html" class="block text-gray-300 hover:text-primary-500 transition duration-200">Programs</a>
+      <a href="trainers.html" class="block text-gray-300 hover:text-primary-500 transition duration-200">Trainers</a>
+      <a href="membership.html" class="block text-gray-300 hover:text-primary-500 transition duration-200">Membership Plans</a>
+      <a href="contact.html" class="block text-gray-300 hover:text-primary-500 transition duration-200">Contact Us</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center bg-gray-950 text-white overflow-hidden py-24">
+    <!-- Hero Background Image Overlay -->
+    <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1600&auto=format&fit=crop');">
+      <div class="absolute inset-0 bg-black bg-opacity-75"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent to-black bg-opacity-40"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-10">
+      <span class="inline-block bg-primary-600 text-white text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6 uppercase">
+        Forge Your Ultimate Self
+      </span>
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold uppercase tracking-tight leading-tight max-w-5xl mx-auto mb-6">
+        Transform Your <span class="text-primary-600">Body</span>, <br>Transform Your <span class="text-primary-600">Life</span>
+      </h1>
+      <p class="text-gray-300 text-base sm:text-xl max-w-3xl mx-auto mb-10 font-light leading-relaxed">
+        Achieve your fitness goals with certified trainers, modern equipment, and customized workout programs.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
+        <a href="register.html" class="w-full sm:w-auto px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-lg uppercase tracking-wider transition-all duration-300 hover:scale-105 shadow-lg shadow-primary-600/30 text-center">
+          Start Today
+        </a>
+        <a href="membership.html" class="w-full sm:w-auto px-8 py-4 bg-transparent border-2 border-white hover:bg-white hover:text-gray-950 text-white font-bold rounded-lg uppercase tracking-wider transition duration-300 hover:scale-105 text-center">
+          View Membership Plans
+        </a>
+      </div>
+
+      <!-- Animated Statistics Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto pt-10 border-t border-gray-800">
+        <div class="text-center">
+          <div class="text-3xl sm:text-5xl font-extrabold text-primary-500 mb-1 counter-number" data-target="500" data-suffix="+">0+</div>
+          <div class="text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold">Members</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl sm:text-5xl font-extrabold text-primary-500 mb-1 counter-number" data-target="20" data-suffix="+">0+</div>
+          <div class="text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold">Certified Trainers</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl sm:text-5xl font-extrabold text-primary-500 mb-1 counter-number" data-target="10" data-suffix="+">0+</div>
+          <div class="text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold">Fitness Programs</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl sm:text-5xl font-extrabold text-primary-500 mb-1 counter-number" data-target="5" data-suffix="+">0+</div>
+          <div class="text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold">Years Experience</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-24 bg-gray-50 text-gray-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-primary-600 font-bold uppercase text-xs tracking-wider">Our Advantages</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold uppercase mt-2 text-gray-950">Why Choose Us?</h2>
+        <div class="w-20 h-1 bg-primary-600 mx-auto mt-4"></div>
+        <p class="text-gray-600 mt-4">We provide a premium environment designed to empower your workouts, guided by experts, utilizing state-of-the-art facilities.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div class="bg-white p-8 rounded-xl shadow-md glow-on-hover border border-gray-100 reveal">
+          <div class="w-12 h-12 bg-red-100 text-primary-600 rounded-lg flex items-center justify-center mb-6">
+            <i data-lucide="award" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 uppercase tracking-wide">Certified Trainers</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Our trainers are certified experts, dedicated to mentoring you step-by-step through custom exercise routines.</p>
+        </div>
+        <!-- Feature 2 -->
+        <div class="bg-white p-8 rounded-xl shadow-md glow-on-hover border border-gray-100 reveal">
+          <div class="w-12 h-12 bg-red-100 text-primary-600 rounded-lg flex items-center justify-center mb-6">
+            <i data-lucide="dumbbell" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 uppercase tracking-wide">Modern Equipment</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Access clean, advanced heavy lifters, cardio consoles, dumbbells, and functional fitness rigs.</p>
+        </div>
+        <!-- Feature 3 -->
+        <div class="bg-white p-8 rounded-xl shadow-md glow-on-hover border border-gray-100 reveal">
+          <div class="w-12 h-12 bg-red-100 text-primary-600 rounded-lg flex items-center justify-center mb-6">
+            <i data-lucide="activity" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 uppercase tracking-wide">Personalized Workouts</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">We curate customized exercise and routine tracks aligned directly with your physical capacity and target goals.</p>
+        </div>
+        <!-- Feature 4 -->
+        <div class="bg-white p-8 rounded-xl shadow-md glow-on-hover border border-gray-100 reveal">
+          <div class="w-12 h-12 bg-red-100 text-primary-600 rounded-lg flex items-center justify-center mb-6">
+            <i data-lucide="apple" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 uppercase tracking-wide">Diet & Nutrition Guidance</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Pair workouts with tailored macro diets and nutritional suggestions from certified dieticians.</p>
+        </div>
+        <!-- Feature 5 -->
+        <div class="bg-white p-8 rounded-xl shadow-md glow-on-hover border border-gray-100 reveal">
+          <div class="w-12 h-12 bg-red-100 text-primary-600 rounded-lg flex items-center justify-center mb-6">
+            <i data-lucide="calendar" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 uppercase tracking-wide">Flexible Membership Plans</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">No lock-in contracts. Choose customized plans that scale from monthly access to annual personal guidance packs.</p>
+        </div>
+        <!-- Feature 6 -->
+        <div class="bg-white p-8 rounded-xl shadow-md glow-on-hover border border-gray-100 reveal">
+          <div class="w-12 h-12 bg-red-100 text-primary-600 rounded-lg flex items-center justify-center mb-6">
+            <i data-lucide="users" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3 uppercase tracking-wide">Supportive Community</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Surround yourself with a community of motivated, supportive individuals striving for success.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs Preview -->
+  <section class="py-24 bg-gray-950 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-primary-500 font-bold uppercase text-xs tracking-wider">Explore Classes</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold uppercase mt-2 text-white">Our Fitness Programs</h2>
+        <div class="w-20 h-1 bg-primary-600 mx-auto mt-4"></div>
+        <p class="text-gray-400 mt-4">Transformative structured fitness tracks built around fat loss, heavy strength, power training, and lifestyle flexibility.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Program 1 -->
+        <div class="bg-gray-900 rounded-xl overflow-hidden shadow-2xl group border border-gray-800 reveal">
+          <div class="h-64 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=600&auto=format&fit=crop" alt="Weight Loss Program" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-80"></div>
+          </div>
+          <div class="p-8">
+            <h3 class="text-2xl font-bold uppercase mb-3 text-white">Weight Loss Program</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">Burn calories, boost metabolic thresholds, and melt excess fat under dynamic high-intensity workouts.</p>
+            <a href="programs.html" class="inline-flex items-center text-primary-500 hover:text-white text-sm font-bold uppercase tracking-wider transition-all duration-300">
+              Learn More <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Program 2 -->
+        <div class="bg-gray-900 rounded-xl overflow-hidden shadow-2xl group border border-gray-800 reveal">
+          <div class="h-64 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=600&auto=format&fit=crop" alt="Muscle Building" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-80"></div>
+          </div>
+          <div class="p-8">
+            <h3 class="text-2xl font-bold uppercase mb-3 text-white">Muscle Building</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">Pack on clean mass and define muscle parameters through structured progressive overload training.</p>
+            <a href="programs.html" class="inline-flex items-center text-primary-500 hover:text-white text-sm font-bold uppercase tracking-wider transition-all duration-300">
+              Learn More <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Program 3 -->
+        <div class="bg-gray-900 rounded-xl overflow-hidden shadow-2xl group border border-gray-800 reveal">
+          <div class="h-64 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=600&auto=format&fit=crop" alt="Strength Training" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-80"></div>
+          </div>
+          <div class="p-8">
+            <h3 class="text-2xl font-bold uppercase mb-3 text-white">Strength Training</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">Maximize absolute force lifting capabilities using core powerlifting dynamics and clean coaching.</p>
+            <a href="programs.html" class="inline-flex items-center text-primary-500 hover:text-white text-sm font-bold uppercase tracking-wider transition-all duration-300">
+              Learn More <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-12">
+        <a href="programs.html" class="inline-block px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-lg uppercase tracking-wider transition duration-300 hover:scale-105">
+          View All Programs
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Success Stories (Testimonials) -->
+  <section class="py-24 bg-gray-50 text-gray-900 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-primary-600 font-bold uppercase text-xs tracking-wider">Testimonials</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold uppercase mt-2 text-gray-950">Success Stories</h2>
+        <div class="w-20 h-1 bg-primary-600 mx-auto mt-4"></div>
+        <p class="text-gray-600 mt-4">Real results from real people. Read how our members transformed their lives.</p>
+      </div>
+
+      <!-- Testimonials Slider Wrapper -->
+      <div class="relative max-w-4xl mx-auto testimonial-slider px-4 sm:px-12 py-8 bg-white shadow-xl rounded-2xl border border-gray-100 reveal">
+        
+        <!-- Testimonial Slide 1 -->
+        <div class="testimonial-slide transition-all duration-500 flex flex-col items-center text-center space-y-6">
+          <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-primary-600 shadow-lg">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" alt="Sarah Jenkins" class="w-full h-full object-cover">
+          </div>
+          <div class="flex space-x-1 text-yellow-500">
+            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+          </div>
+          <blockquote class="text-gray-600 italic text-base sm:text-lg max-w-2xl leading-relaxed">
+            "Joining AURA FIT was the best decision of my life. In just 6 months, I lost 18kg and completely built back my low self-esteem. The trainers provided detailed guidance on nutrition which kept me on track!"
+          </blockquote>
+          <div>
+            <cite class="not-italic font-bold text-gray-950 uppercase tracking-wider block text-lg">Sarah Jenkins</cite>
+            <span class="text-xs text-primary-600 uppercase font-semibold">Lost 18 kg • Active Member</span>
+          </div>
+        </div>
+
+        <!-- Testimonial Slide 2 -->
+        <div class="testimonial-slide transition-all duration-500 hidden opacity-0 flex flex-col items-center text-center space-y-6">
+          <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-primary-600 shadow-lg">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop" alt="David Miller" class="w-full h-full object-cover">
+          </div>
+          <div class="flex space-x-1 text-yellow-500">
+            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+          </div>
+          <blockquote class="text-gray-600 italic text-base sm:text-lg max-w-2xl leading-relaxed">
+            "The personalized bodybuilding protocols pushed my strength limits. I managed to pack on 10kg of lean muscle mass under my coach's strict training programs. Clean environment and premium high-quality gear!"
+          </blockquote>
+          <div>
+            <cite class="not-italic font-bold text-gray-950 uppercase tracking-wider block text-lg">David Miller</cite>
+            <span class="text-xs text-primary-600 uppercase font-semibold">Gained 10 kg Muscle • Active Member</span>
+          </div>
+        </div>
+
+        <!-- Testimonial Slide 3 -->
+        <div class="testimonial-slide transition-all duration-500 hidden opacity-0 flex flex-col items-center text-center space-y-6">
+          <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-primary-600 shadow-lg">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop" alt="Emily Rodriguez" class="w-full h-full object-cover">
+          </div>
+          <div class="flex space-x-1 text-yellow-500">
+            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+          </div>
+          <blockquote class="text-gray-600 italic text-base sm:text-lg max-w-2xl leading-relaxed">
+            "Yoga and flexibility programs here cured my chronic lower back issues. The community is incredibly warm and trainers always pay individual focus to details. Simply amazing."
+          </blockquote>
+          <div>
+            <cite class="not-italic font-bold text-gray-950 uppercase tracking-wider block text-lg">Emily Rodriguez</cite>
+            <span class="text-xs text-primary-600 uppercase font-semibold">Lifestyle Correction • Member</span>
+          </div>
+        </div>
+
+        <!-- Slider Navigation Controls -->
+        <div class="absolute top-1/2 -translate-y-1/2 left-0 right-0 flex justify-between px-2 md:-mx-12 pointer-events-none">
+          <button id="prev-testimonial" class="pointer-events-auto w-10 h-10 rounded-full bg-white border border-gray-200 shadow hover:bg-gray-100 flex items-center justify-center text-gray-800 transition duration-300" aria-label="Previous testimonial">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button id="next-testimonial" class="pointer-events-auto w-10 h-10 rounded-full bg-white border border-gray-200 shadow hover:bg-gray-100 flex items-center justify-center text-gray-800 transition duration-300" aria-label="Next testimonial">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Slide Navigation Dots -->
+        <div id="testimonial-dots" class="flex justify-center space-x-2 mt-8"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-24 bg-white text-gray-900">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-primary-600 font-bold uppercase text-xs tracking-wider">Got Questions?</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold uppercase mt-2 text-gray-950">Frequently Asked Questions</h2>
+        <div class="w-20 h-1 bg-primary-600 mx-auto mt-4"></div>
+      </div>
+
+      <!-- FAQ Container -->
+      <div class="space-y-4 reveal">
+        <!-- FAQ 1 -->
+        <details class="group bg-gray-50 border border-gray-100 rounded-lg p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer transition duration-300 hover:bg-gray-100">
+          <summary class="flex items-center justify-between text-gray-900 font-bold text-lg uppercase tracking-wide">
+            What is included in the Gold Membership Plan?
+            <span class="ml-1.5 flex-shrink-0 rounded-full bg-white p-1.5 text-gray-900 group-open:rotate-180 transition duration-300 border border-gray-200">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </span>
+          </summary>
+          <p class="mt-4 leading-relaxed text-gray-600 text-sm">
+            Our popular Gold Membership gives you full access to the gym workout floors, cardio machinery, all group workout classes, locker facilities, and basic nutrition tips updated monthly by our in-house nutritionists.
+          </p>
+        </details>
+
+        <!-- FAQ 2 -->
+        <details class="group bg-gray-50 border border-gray-100 rounded-lg p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer transition duration-300 hover:bg-gray-100">
+          <summary class="flex items-center justify-between text-gray-900 font-bold text-lg uppercase tracking-wide">
+            Do you offer personal trainer support for beginners?
+            <span class="ml-1.5 flex-shrink-0 rounded-full bg-white p-1.5 text-gray-900 group-open:rotate-180 transition duration-300 border border-gray-200">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </span>
+          </summary>
+          <p class="mt-4 leading-relaxed text-gray-600 text-sm">
+            Yes! Every new member gets a free 1-on-1 fitness assessment. We also have certified personal trainers available on the gym floor at all times to correct posture, guide exercises, and help you get comfortable.
+          </p>
+        </details>
+
+        <!-- FAQ 3 -->
+        <details class="group bg-gray-50 border border-gray-100 rounded-lg p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer transition duration-300 hover:bg-gray-100">
+          <summary class="flex items-center justify-between text-gray-900 font-bold text-lg uppercase tracking-wide">
+            What is your cancellation and refund policy?
+            <span class="ml-1.5 flex-shrink-0 rounded-full bg-white p-1.5 text-gray-900 group-open:rotate-180 transition duration-300 border border-gray-200">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </span>
+          </summary>
+          <p class="mt-4 leading-relaxed text-gray-600 text-sm">
+            We provide no-contract subscriptions that can be paused or cancelled at any time before your billing cycle renews. Refunds for active cycles are evaluated case-by-case based on medical or relocation proofs.
+          </p>
+        </details>
+
+        <!-- FAQ 4 -->
+        <details class="group bg-gray-50 border border-gray-100 rounded-lg p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer transition duration-300 hover:bg-gray-100">
+          <summary class="flex items-center justify-between text-gray-900 font-bold text-lg uppercase tracking-wide">
+            What are the gym operating hours?
+            <span class="ml-1.5 flex-shrink-0 rounded-full bg-white p-1.5 text-gray-900 group-open:rotate-180 transition duration-300 border border-gray-200">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </span>
+          </summary>
+          <p class="mt-4 leading-relaxed text-gray-600 text-sm">
+            We are open 7 days a week: <br>
+            • Monday to Friday: 5:00 AM - 10:00 PM <br>
+            • Saturday & Sunday: 6:00 AM - 8:00 PM.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Section -->
+  <section class="py-24 bg-gray-50 text-gray-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-primary-600 font-bold uppercase text-xs tracking-wider">Health Articles</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold uppercase mt-2 text-gray-950">Latest Fitness Blog</h2>
+        <div class="w-20 h-1 bg-primary-600 mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Blog 1 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow border border-gray-100 reveal flex flex-col h-full hover:shadow-lg transition">
+          <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=600&auto=format&fit=crop" class="h-52 w-full object-cover" alt="Cardio routines">
+          <div class="p-6 flex flex-col flex-grow">
+            <span class="text-xs font-semibold text-primary-600 uppercase">Cardio & Weightloss</span>
+            <h3 class="text-xl font-bold uppercase mt-2 mb-3">5 HIIT Cardio Routines to Burn Calories Fast</h3>
+            <p class="text-gray-600 text-sm flex-grow leading-relaxed">High-Intensity Interval Training is the most efficient way to spike metabolism and burn calories. Learn these 5 exercises...</p>
+            <div class="border-t border-gray-100 mt-6 pt-4 flex items-center justify-between text-xs text-gray-500 font-semibold uppercase">
+              <span>June 15, 2026</span>
+              <span class="text-primary-600">5 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Blog 2 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow border border-gray-100 reveal flex flex-col h-full hover:shadow-lg transition">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=600&auto=format&fit=crop" class="h-52 w-full object-cover" alt="Yoga">
+          <div class="p-6 flex flex-col flex-grow">
+            <span class="text-xs font-semibold text-primary-600 uppercase">Yoga & Recovery</span>
+            <h3 class="text-xl font-bold uppercase mt-2 mb-3">Why Flexibility is Essential for Heavy Lifters</h3>
+            <p class="text-gray-600 text-sm flex-grow leading-relaxed">Flexibility is not just for yogis. Heavy weightlifting contracts muscles; regular stretching prevents injuries and improves mobility...</p>
+            <div class="border-t border-gray-100 mt-6 pt-4 flex items-center justify-between text-xs text-gray-500 font-semibold uppercase">
+              <span>June 10, 2026</span>
+              <span class="text-primary-600">4 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Blog 3 -->
+        <article class="bg-white rounded-xl overflow-hidden shadow border border-gray-100 reveal flex flex-col h-full hover:shadow-lg transition">
+          <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=600&auto=format&fit=crop" class="h-52 w-full object-cover" alt="Diet and Protein">
+          <div class="p-6 flex flex-col flex-grow">
+            <span class="text-xs font-semibold text-primary-600 uppercase">Nutrition & Diet</span>
+            <h3 class="text-xl font-bold uppercase mt-2 mb-3">The Ultimate Protein Diet Plan for Muscle Gain</h3>
+            <p class="text-gray-600 text-sm flex-grow leading-relaxed">Building muscles requires energy and high protein repairs. We break down the exact macros and food sources you need to grow...</p>
+            <div class="border-t border-gray-100 mt-6 pt-4 flex items-center justify-between text-xs text-gray-500 font-semibold uppercase">
+              <span>May 28, 2026</span>
+              <span class="text-primary-600">6 min read</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Action CTA Section -->
+  <section class="relative py-24 bg-gray-950 text-white overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1600&auto=format&fit=crop');">
+      <div class="absolute inset-0 bg-black bg-opacity-80"></div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+      <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-wider mb-6">
+        Your Fitness Journey Starts Today
+      </h2>
+      <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-10">
+        Claim your free 1-day pass today. Meet our expert coaches, test our machinery, and try out our group classes with zero strings attached.
+      </p>
+      <button data-booking-trigger data-booking-val="trial" class="px-10 py-4 bg-primary-600 hover:bg-primary-700 text-white font-extrabold uppercase tracking-wider rounded-lg transition duration-300 hover:scale-105 shadow-xl shadow-primary-600/30">
+        Book Free Trial
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-950 text-white pt-20 pb-10 border-t border-gray-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        
+        <!-- About Column -->
+        <div class="space-y-6">
+          <a href="index.html" class="flex items-center space-x-2 sm:space-x-3 text-white font-extrabold text-xl sm:text-2xl tracking-wider uppercase">
+            <div class="w-8 h-8 sm:w-10 sm:h-10 bg-primary-600 rounded-lg flex items-center justify-center shadow-lg shadow-primary-600/30 flex-shrink-0">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white fill-current" viewBox="0 0 24 24">
+                <path d="M7 5h2v14H7zm8 0h2v14h-2zm-6 6h6v2H9zm-5 2h2v-2H4zm14 0h2v-2h-2z"/>
+              </svg>
+            </div>
+            <span class="tracking-tight font-black"><span class="text-primary-600">AURA</span><span class="text-white">FIT</span></span>
+          </a>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            State-of-the-art training space designed for bodybuilding, cardio endurance, flexibility routines, and lifestyle rehabilitation.
+          </p>
+          <div class="flex space-x-4">
+  <a href="https://www.facebook.com/aurafit" target="_blank" class="w-10 h-10 rounded-full bg-gray-900 hover:bg-blue-600 flex items-center justify-center text-white transition duration-300">
+    <i class="fab fa-facebook-f"></i>
+  </a>
+
+  <a href="https://www.instagram.com/aurafit" target="_blank" class="w-10 h-10 rounded-full bg-gray-900 hover:bg-pink-600 flex items-center justify-center text-white transition duration-300">
+    <i class="fab fa-instagram"></i>
+  </a>
+
+  <a href="https://www.youtube.com/c/aurafit" target="_blank" class="w-10 h-10 rounded-full bg-gray-900 hover:bg-red-600 flex items-center justify-center text-white transition duration-300">
+    <i class="fab fa-youtube"></i>
+  </a>
+
+  <a href="https://x.com/aurafit" target="_blank" class="w-10 h-10 rounded-full bg-gray-900 hover:bg-gray-700 flex items-center justify-center text-white transition duration-300">
+    <i class="fab fa-x-twitter"></i>
+  </a>
+</div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-base font-bold uppercase tracking-wider border-l-4 border-primary-600 pl-3 mb-6">Quick Links</h4>
+          <ul class="space-y-3 text-sm text-gray-400 font-semibold uppercase">
+            <li><a href="index.html" class="hover:text-primary-500 transition">Home</a></li>
+            <li><a href="about.html" class="hover:text-primary-500 transition">About Us</a></li>
+            <li><a href="programs.html" class="hover:text-primary-500 transition">Programs</a></li>
+            <li><a href="trainers.html" class="hover:text-primary-500 transition">Trainers</a></li>
+            <li><a href="membership.html" class="hover:text-primary-500 transition">Membership Plans</a></li>
+            <li><a href="contact.html" class="hover:text-primary-500 transition">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Program Categories -->
+        <div>
+          <h4 class="text-base font-bold uppercase tracking-wider border-l-4 border-primary-600 pl-3 mb-6">Programs</h4>
+          <ul class="space-y-3 text-sm text-gray-400 font-semibold uppercase">
+            <li><a href="programs.html" class="hover:text-primary-500 transition">Weight Loss</a></li>
+            <li><a href="programs.html" class="hover:text-primary-500 transition">Muscle Building</a></li>
+            <li><a href="programs.html" class="hover:text-primary-500 transition">Strength Training</a></li>
+            <li><a href="programs.html" class="hover:text-primary-500 transition">CrossFit</a></li>
+            <li><a href="programs.html" class="hover:text-primary-500 transition">Yoga & Flexibility</a></li>
+            <li><a href="programs.html" class="hover:text-primary-500 transition">Functional Fitness</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Subscription -->
+        <div>
+          <h4 class="text-base font-bold uppercase tracking-wider border-l-4 border-primary-600 pl-3 mb-6">Newsletter</h4>
+          <p class="text-gray-400 text-sm mb-4 leading-relaxed">Subscribe to get monthly workout tips, schedules, and membership discounts.</p>
+          <form class="flex newsletter-form">
+            <input type="email" required placeholder="Your Email Address" class="w-full bg-gray-900 border border-gray-800 text-white placeholder-gray-500 px-4 py-3 text-sm rounded-l-lg focus:outline-none focus:border-primary-600 transition">
+            <button type="submit" class="bg-primary-600 hover:bg-primary-700 text-white font-bold px-6 py-3 rounded-r-lg text-sm uppercase tracking-wide transition">Join</button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Brand Partner Logos -->
+      <div class="border-t border-gray-900 py-8 flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-60 hover:opacity-100 transition duration-300">
+        <span class="text-xs uppercase font-extrabold tracking-widest text-gray-500 w-full text-center lg:w-auto lg:text-left mb-4 lg:mb-0">Official Partners:</span>
+        
+        <!-- Nike -->
+        <svg class="h-4 text-gray-500 hover:text-white transition duration-300 fill-current" viewBox="0 0 24 24" aria-label="Nike">
+          <path d="M2 18.5c8.3-2 15.3-7.5 18.8-13.8.3-.5.9-.6 1.2-.2.3.4.1 1.1-.3 1.5-4.5 5.5-12.2 11-19.5 12.8-1 .2-1.8-.7-.2-.3z" />
+        </svg>
+
+        <!-- Adidas -->
+        <svg class="h-4 text-gray-500 hover:text-white transition duration-300 fill-current" viewBox="0 0 24 24" aria-label="Adidas">
+          <rect x="3" y="14" width="3" height="8" transform="rotate(-30 3 14)"/>
+          <rect x="9" y="10" width="3" height="12" transform="rotate(-30 9 10)"/>
+          <rect x="15" y="6" width="3" height="16" transform="rotate(-30 15 6)"/>
+        </svg>
+
+        <!-- Reebok -->
+        <span class="text-xs font-black text-gray-500 hover:text-white transition duration-300 tracking-widest uppercase">REEBOK</span>
+
+        <!-- Under Armour -->
+        <svg class="h-5 text-gray-500 hover:text-white transition duration-300 fill-current" viewBox="0 0 24 24" aria-label="Under Armour">
+          <path d="M12 2C9.24 2 7 4.24 7 7c0 2.22 1.45 4.1 3.44 4.73C7.94 12.3 6 14.92 6 18c0 2.2 1.8 4 4 4h4c2.2 0 4-1.8 4-4 0-3.08-1.94-5.7-4.44-6.27C15.55 11.1 17 9.22 17 7c0-2.76-2.24-5-5-5zm-2 5c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2zm2 13c-1.1 0-2-.9-2-2 0-2.2 1.8-4 4-4h.1c2.2 0 4 1.8 4 4 0 1.1-.9 2-2 2h-4.1z" />
+        </svg>
+
+        <!-- Gymshark -->
+        <span class="text-xs font-black text-gray-500 hover:text-white transition duration-300 tracking-tighter uppercase">GYMSHARK</span>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="border-t border-gray-900 pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-gray-500 font-semibold">
+        <p>&copy; 2026 AURA FIT. All Rights Reserved. Designed with Excellence.</p>
+        <div class="flex space-x-6 mt-4 md:mt-0 uppercase">
+          <a href="#" class="hover:text-white transition">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/main.js"></script>
+  
+</body>
+</html>
